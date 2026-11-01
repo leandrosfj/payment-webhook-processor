@@ -52,7 +52,7 @@ Files static index/style/app.js; DemoResource.java; scripts/smoke.py; Playwright
 - [x] Build small authenticated workspace with state/inbox/outbox/delivery and simulator normal/duplicate/stale/conflict/failure/replay.
 - [x] Exercise actual HTTP and browser desktop/mobile; real broker-outage smoke restores and shuts down safely.
 - [x] Capture real originals with deterministic fixtures and catalog; inspect them.
-- [ ] Complete README/API/architecture/operations/security/testing/decisions/review/scope/roadmap/HANDOFF/CI.
+- [x] Complete README/API/architecture/operations/security/testing/decisions/review/scope/roadmap/HANDOFF/CI.
 - [x] Fresh independent code review, fix significant findings with regressions, run final gates.
-- [ ] Create and push private user-owned GitHub backup; verify remote hashes/privacy and hostedCI.
-- [ ] Stop all project processes/services; preserve volumes; final status.
+- [x] Create and push private user-owned GitHub backup; verify remote hashes/privacy and hostedCI.
+- [x] Stop all project processes/services; preserve volumes; final status.

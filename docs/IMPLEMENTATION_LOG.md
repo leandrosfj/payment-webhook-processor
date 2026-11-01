@@ -22,4 +22,11 @@
 - Four final browser tests passed in1.9 minutes.14 original real-scenario PNGs recaptured and visually inspected. The focused stale-snapshot test is explicitly separate and produces no portfolio screenshot.
 - Final outage smoke passed: strict inputs/body/HMAC/idempotency/revisions; broker down preserves event without false delivery, then recovers; PostgreSQL down returns503 without false202, then recovers. Both services restored. Node audit reports zero for its tooling lockfile.
 - Independent final review reports no remaining blocker. Complete neutral documentation and private provenance/exposure note prepared; no commercial source/data or private reference list added to Git.
-- Private remote/hosted CI and final shutdown are still pending at this checkpoint; record observed completion in HANDOFF/TESTING rather than assuming it.
+- Initial remote/shutdown checkpoint was pending; the final2026-11-01 verification below supersedes it.
+
+## Private delivery closure — 2026-11-01
+
+- Private repository created at https://github.com/leandrosfj/payment-webhook-processor; branch feat/first-delivery. All4 initial commits,75 files/Git blob hashes and14 original PNGs match the remote. After this documentation-only closure, verify the final status commit too.
+- Hosted CI41269671710 completed successfully against f508d39: Java20, Node install/audit/format, Compose build/start, real HTTP broker/database outages, browser4 and runner teardown. No hosted result was inferred from local success.
+- Local Compose stopped/removed without deleting volumes. No project host processes/listeners remain; database and broker named volumes retained. Link Tracker/Funnel also private and stopped.
+- Owner review is the remaining product/publication step. Do not publish or expand automatically; complete scope/future choices remain intact.

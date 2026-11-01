@@ -1,6 +1,6 @@
 # Delivery matrix and evolution
 
-Status: first slice passes final local Java/API/outage/browser verification with inspected original screenshots. Private remote/hosted CI and final shutdown are pending. Implementation does not claim the complete larger billing target.
+Status: first slice delivered for owner review on2026-11-01. Local and hosted Java/API/outage/browser verification passed; original screenshots inspected, private backup verified and local services stopped with volumes retained. Implementation does not claim the complete larger billing target.
 
 | Capability     | First slice                                                                        | Later target                                                      |
 | -------------- | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
@@ -25,8 +25,8 @@ Status: first slice passes final local Java/API/outage/browser verification with
 - [x] Actual broker/database-outage HTTP smoke passes with safe restoration.
 - [x] Browser desktop/mobile flow and inspected original image catalog.
 - [x] Complete final docs, independent review and confidential-reference/history scan.
-- [ ] Private GitHub backup with verified source/asset hashes and hosted CI.
-- [ ] All local project services/processes stopped; volumes preserved.
+- [x] Private GitHub backup with verified source/asset hashes and hosted CI.
+- [x] All local project services/processes stopped; volumes preserved.
 
 ## Future work
 
