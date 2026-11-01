@@ -2,21 +2,25 @@
 
 31/10/2026. Prioridade Java e mensageria escolhida pelo proprietário. Implementação autorizada pelo proprietário após a correção do audit do Funnel. O recorte abaixo foi aceito como base; escolhas técnicas e diferenças de implementação estão no plano e no registro de execução.
 
+## Decisões finais da primeira implementação
+
+A proposta abaixo preserva o desenho original. A entrega usa JDBC/Agroal/JTA explícito no lugar do ORM/Panache, em Quarkus3.39.5. Provider é fixo demo-pay na rota/schema; o corpo não aceita campo provider e eventId é chave global dentro desse único provedor. Listagens foram consolidadas em GET /api/snapshot (um snapshot SQL coerente com janelas limitadas), health em /health/live. Tentativas são inicial+três retries, quatro no total. O contrato efetivo, diferenças, garantias e limites estão em API.md, ARCHITECTURE.md e DECISIONS.md. O alvo amplo segue preservado em PROJECT_SCOPE.md/ROADMAP.md.
+
 ## Resultado pretendido
 
 Demonstrar, em Java 21 + Quarkus, como receber eventos duplicados/atrasados sem duplicar efeitos e como preservar eventos quando o broker cai. Provedor totalmente fictício, sem dinheiro, cartões, cobranças reais, contas externas ou código de trabalho. O valor está em consistência verificável, contratos explícitos e demonstração das falhas.
 
 ## Escopo completo preservado do guia
 
-| Grupo | Visão completa | Primeira entrega proposta |
-|---|---|---|
-| Assinaturas | Clientes, planos/ciclos, criar/cancelar/trocar, descontos/juros/multa | Clientes/planos sintéticos e uma assinatura com estados verificáveis; administração completa depois |
-| Provedor | Gateway fictício; tokenização, cobrança e split; adaptador sandbox opcional | Simulador de eventos com contrato próprio; nenhuma captura de cartão ou chamada financeira |
-| Entrada | HMAC, idempotência e armazenamento bruto | Completo para o contrato fictício descrito abaixo |
-| Ordenação | FIFO/partição por cliente, máquina de estados e atrasos | Worker único da inbox e revisão autoritativa por assinatura; não alegar paralelismo/FIFO por cliente nesta etapa |
-| Saída | Outbox, publicação, retries/backoff e DLQ | Outbox real + RabbitMQ + consumidor de demonstração idempotente; falhas limitadas/reprocessamento auditado |
-| Reconciliação | Agendada, compara o provedor e corrige divergências | Adiada, com contrato e critérios registrados no roadmap |
-| Simulação | Duplicados, fora de ordem, indisponibilidade | CLI e painel mínimo para acompanhar inbox, estado, outbox e entrega |
+| Grupo         | Visão completa                                                              | Primeira entrega proposta                                                                                        |
+| ------------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Assinaturas   | Clientes, planos/ciclos, criar/cancelar/trocar, descontos/juros/multa       | Clientes/planos sintéticos e uma assinatura com estados verificáveis; administração completa depois              |
+| Provedor      | Gateway fictício; tokenização, cobrança e split; adaptador sandbox opcional | Simulador de eventos com contrato próprio; nenhuma captura de cartão ou chamada financeira                       |
+| Entrada       | HMAC, idempotência e armazenamento bruto                                    | Completo para o contrato fictício descrito abaixo                                                                |
+| Ordenação     | FIFO/partição por cliente, máquina de estados e atrasos                     | Worker único da inbox e revisão autoritativa por assinatura; não alegar paralelismo/FIFO por cliente nesta etapa |
+| Saída         | Outbox, publicação, retries/backoff e DLQ                                   | Outbox real + RabbitMQ + consumidor de demonstração idempotente; falhas limitadas/reprocessamento auditado       |
+| Reconciliação | Agendada, compara o provedor e corrige divergências                         | Adiada, com contrato e critérios registrados no roadmap                                                          |
+| Simulação     | Duplicados, fora de ordem, indisponibilidade                                | CLI e painel mínimo para acompanhar inbox, estado, outbox e entrega                                              |
 
 Essa é uma primeira fatia demonstrável, não a declaração de que todo o MVP amplo do guia foi concluído.
 
@@ -64,9 +68,9 @@ Tabelas iniciais: customers, plans, subscriptions(revision/status), webhook_even
 3. CRUD de assinaturas completo, ciclos e cálculos sintéticos, contrato de tokenização/split sem dados de cartão, observabilidade e testes de carga medidos.
 4. Somente após autorização específica: sandbox oficial de provedor, revisão de segurança/privacidade e eventual vitrine pública. Nenhuma mudança no perfil ou visibilidade automática.
 
-## Próximo passo
+## Continuidade
 
-Revisar este recorte antes de criar o projeto. Após aprovação, produzir plano de implementação com arquivos/commits e executar testes significativos antes de declarar cada garantia. A skill brainstorming pede aprovação da descrição antes de construir; o proprietário pode optar por dispensar esse ciclo e delegar as decisões restantes.
+O proprietário autorizou a implementação deste recorte após corrigir o audit do Funnel. Plano e evidências estão nos documentos do projeto. Revisar a primeira entrega e o escopo futuro antes de escolher uma expansão; manter privado até autorização explícita de publicação.
 
 Referências públicas de implementação a consultar: https://quarkus.io/guides/rabbitmq-reference, https://quarkus.io/guides/transaction, https://www.rabbitmq.com/docs/confirms. O desenho não deriva de código comercial.
 

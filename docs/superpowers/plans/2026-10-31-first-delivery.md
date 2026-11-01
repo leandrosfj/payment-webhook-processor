@@ -5,7 +5,7 @@
 **Goal:** Deliver the approved first slice: durable HMAC inbox, authoritative subscription revisions, transactional outbox, real RabbitMQ delivery and an idempotent consumer, with a truthful demo UI.
 **Architecture:** One Quarkus service with clear HTTP/store/worker/transport/consumer classes, PostgreSQL/Flyway and RabbitMQ. No distributed transaction: delivery is at least once; effects are deduplicated. Public provider is synthetic.
 **Tech Stack:** Java21, published stable Quarkus3.39.5, QuarkusREST/Jackson, Agroal JDBC/JTA, Flyway, SmallRyeRabbitMQ messaging, RabbitMQJavaClient publisher confirms, JUnit/Testcontainers, static HTML/CSS/JS, Playwright, Compose.
-**Spec:** payment-webhook-processor-proposal.md in this private planning directory; copy the neutral description into project docs, preserving full scope.
+**Spec:** [approved neutral specification](../specs/2026-10-31-payment-webhook-processor.md); full scope remains in PROJECT_SCOPE.md and ROADMAP.md.
 
 ## Global Constraints
 
@@ -30,26 +30,29 @@ Private backup only. Independent synthetic domain, no cards/money/proprietary co
 ## Task 1 — bounded contracts and ingress
 
 Files pom/mvnw/compose/config, migrations/V1__schema.sql, domain/Event.java, Signature.java, Store.java, WebhookResource.java, OperatorResource.java, SecurityFilter.java; tests/domain and @QuarkusTest integration resource.
-- [ ] Write meaningful failing HMAC/state/retry tests, then implement contracts.
-- [ ] Real PostgreSQL ingress test initially fails: duplicate/collision/unknown scope and persisted raw/inbox.
-- [ ] Implement seed, strict bounded HTTP, demo auth/Origin, inbox; confirm tests/type/package.
-- [ ] Commit durable ingress slice.
+
+- [x] Write meaningful failing HMAC/state/retry tests, then implement contracts.
+- [x] Real PostgreSQL ingress test initially fails: duplicate/collision/unknown scope and persisted raw/inbox.
+- [x] Implement seed, strict bounded HTTP, demo auth/Origin, inbox; confirm tests/type/package.
+- [x] Commit durable ingress slice.
 
 ## Task 2 — processing and messaging
 
 Files Store transaction methods, Engine.java, RabbitPublisher.java, DeliveryConsumer.java; tests real PG/RabbitMQ.
-- [ ] Test stale/equal/conflicting/new/canceled snapshots and atomic outbox.
-- [ ] Test confirmed routing, duplicate consumer delivery, malformed DLQ, broker outage and replay.
-- [ ] Implement leases/four attempts/manual replay and commit-after-DB ACK.
-- [ ] Commit verified delivery slice.
+
+- [x] Test stale/equal/conflicting/new/canceled snapshots and atomic outbox.
+- [x] Test confirmed routing, duplicate consumer delivery, malformed DLQ, broker outage and replay.
+- [x] Implement leases/four attempts/manual replay and commit-after-DB ACK.
+- [x] Commit verified delivery slice.
 
 ## Task 3 — simulator and visual evidence
 
 Files static index/style/app.js; DemoResource.java; scripts/smoke.py; Playwright/config/package-lock; docs.
-- [ ] Build small authenticated workspace with state/inbox/outbox/delivery and simulator normal/duplicate/stale/conflict/failure/replay.
-- [ ] Exercise actual HTTP and browser desktop/mobile; real broker-outage smoke restores and shuts down safely.
-- [ ] Capture real originals with deterministic fixtures and catalog; inspect them.
+
+- [x] Build small authenticated workspace with state/inbox/outbox/delivery and simulator normal/duplicate/stale/conflict/failure/replay.
+- [x] Exercise actual HTTP and browser desktop/mobile; real broker-outage smoke restores and shuts down safely.
+- [x] Capture real originals with deterministic fixtures and catalog; inspect them.
 - [ ] Complete README/API/architecture/operations/security/testing/decisions/review/scope/roadmap/HANDOFF/CI.
-- [ ] Fresh independent code review, fix significant findings with regressions, run final gates.
+- [x] Fresh independent code review, fix significant findings with regressions, run final gates.
 - [ ] Create and push private user-owned GitHub backup; verify remote hashes/privacy and hostedCI.
 - [ ] Stop all project processes/services; preserve volumes; final status.

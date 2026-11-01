@@ -10,4 +10,16 @@
 - Tests demonstrate actual Rabbit duplicate delivery, post-commit ACK failure/redelivery, canonical payload binding, malformed-message DLQ and no duplicate committed projection.
 - Quarkus REST supplies a leading slash in UriInfo.getPath; the initial Origin guard missed it. Observed the exact path and normalized the prefix; a real403 regression now passes.
 - Basic demo identity, loopback-only Compose port, exact mutation Origin/JSON and server-only HMAC secret are local demo boundaries. No real provider/payment/card is implemented.
-- Current Java checkpoint:17 tests pass. UI/Compose/browser/hosted CI completion remains pending.
+- Earlier Java checkpoint:17 tests passed before UI/Compose/final review. The final evidence follows below.
+
+## Final local review and evidence — 2026-10-31
+
+- Compose bootstrap exposed imported Rabbit definitions bypassing default-user creation and the connector defaulting to a topic exchange. Removed the unnecessary definitions import and configured direct exchange declaration explicitly. Clean Testcontainers and Compose start with the intended topology.
+- Authenticated native workspace, server-side signed simulator and real route-failure recovery implemented. Browser flow validates actual HTTP statuses, persisted decisions, four real failed publication attempts and committed recovery on desktop/mobile.
+- Fresh read-only review found permissive Jackson coercion/trailing documents and a missing SENT-without-effect replay action. Both fixed with real failing regressions. Strict UTF-8 and duplicate-field rejection bound the contract further. Static HTML lacked the JAX-RS-only response headers; moved headers to global HTTP configuration and verified them on the actual root response.
+- Final review found signed JSON null returning500. Reproduced via actual HTTP before adding explicit non-null Event validation; Java and HTTP smoke now require400.
+- Java final run:20 tests (3 contract,17 integration), zero failures/errors. Formatting checked separately. Integration uses real PostgreSQL/RabbitMQ and exercises concurrent duplicates, rollback, leases, confirmation/routing, DLQ, canonical identity, ACK gap and replay.
+- Four final browser tests passed in1.9 minutes.14 original real-scenario PNGs recaptured and visually inspected. The focused stale-snapshot test is explicitly separate and produces no portfolio screenshot.
+- Final outage smoke passed: strict inputs/body/HMAC/idempotency/revisions; broker down preserves event without false delivery, then recovers; PostgreSQL down returns503 without false202, then recovers. Both services restored. Node audit reports zero for its tooling lockfile.
+- Independent final review reports no remaining blocker. Complete neutral documentation and private provenance/exposure note prepared; no commercial source/data or private reference list added to Git.
+- Private remote/hosted CI and final shutdown are still pending at this checkpoint; record observed completion in HANDOFF/TESTING rather than assuming it.
