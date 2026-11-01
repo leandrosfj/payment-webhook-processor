@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A synthetic subscription event delivery workspace with real transactional processing."
+    />
+    <title>Webhook Ledger</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <a class="brand" href="/" aria-label="Webhook Ledger home"
+        ><span class="brand-mark" aria-hidden="true">W</span
+        ><span>Webhook Ledger<small>Event delivery lab</small></span></a
+      >
+      <div class="operator">
+        <span class="local-dot" aria-hidden="true"></span>Local demo
+        <span class="operator-name">Operator</span>
+      </div>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <h1>Delivery workspace</h1>
+          <p>Follow an event from its signed receipt to a committed effect.</p>
+        </div>
+        <div class="sync">
+          <span id="sync">Loading workspace…</span
+          ><button id="refresh" class="quiet" type="button">Refresh</button>
+        </div>
+      </div>
+      <p id="error" class="error" role="alert"></p>
+      <p id="notice" class="notice" role="status"></p>
+      <section class="count-band" aria-label="Workspace totals">
+        <div>
+          <span>Distinct events</span
+          ><strong data-testid="received-count" id="received">—</strong>
+        </div>
+        <div>
+          <span>Awaiting publication</span><strong id="pending">—</strong>
+        </div>
+        <div>
+          <span>Unresolved deliveries</span><strong id="unresolved">—</strong>
+        </div>
+        <div>
+          <span>Recorded deliveries</span><strong id="delivered">—</strong>
+        </div>
+      </section>
+      <div class="workbench">
+        <aside class="simulator">
+          <div class="section-number">01 <span>Simulate</span></div>
+          <h2>Send an event</h2>
+          <p>
+            Create a fictional subscription and send signed events through the
+            real webhook.
+          </p>
+          <form id="scenario-form">
+            <label for="scenario">Scenario</label
+            ><select id="scenario">
+              <option value="normal">Healthy delivery</option>
+              <option value="duplicate">Duplicate replay</option>
+              <option value="stale">Delayed older event</option>
+              <option value="conflict">Revision conflict</option>
+              <option value="unroutable">Unroutable delivery</option></select
+            ><button class="primary" id="run" type="submit">
+              Run scenario
+            </button>
+          </form>
+          <div class="scenario-help" id="scenario-help"></div>
+          <div class="lab-note">
+            <strong>One event. One recorded effect.</strong>
+            <p>
+              Delivery can repeat. The consumer commits each event once and
+              keeps the newest subscription revision.
+            </p>
+          </div>
+          <p class="fine-print">
+            No real payments, cards or external provider accounts.
+          </p>
+        </aside>
+        <section class="activity">
+          <div class="section-number">02 <span>Observe</span></div>
+          <div class="section-title">
+            <h2>Received events</h2>
+            <span class="caption">Latest 8 events</span>
+          </div>
+          <div id="events" class="table-wrap"></div>
+          <div class="subscription-heading">
+            <h2>Subscription snapshots</h2>
+            <span class="caption">Latest 4 updates</span>
+          </div>
+          <div id="subscriptions"></div>
+        </section>
+        <aside class="inspector" id="inspector">
+          <div class="section-number">03 <span>Inspect</span></div>
+          <h2>Event receipt</h2>
+          <p class="empty">Select a received event to follow its delivery.</p>
+        </aside>
+      </div>
+      <footer>
+        <span
+          >Synthetic events. Real PostgreSQL transactions and RabbitMQ
+          deliveries.</span
+        ><span>Independent portfolio demo</span>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "payment-webhook-processor",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "test:e2e": "playwright test",
+    "screenshots": "CAPTURE_SCREENSHOTS=1 playwright test",
+    "lint": "prettier --check . --ignore-path .prettierignore",
+    "format": "prettier --write . --ignore-path .prettierignore"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "prettier": "3.9.10"
+  },
+  "type": "module"
+}

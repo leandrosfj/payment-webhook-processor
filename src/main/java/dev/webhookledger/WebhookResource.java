@@ -45,15 +45,23 @@ public class WebhookResource {
       throws java.io.IOException {
     limit(request.remoteAddress().hostAddress());
     if (contentType == null
-        || !contentType.toLowerCase(java.util.Locale.ROOT).matches("application/json(?:;.*)?")
-        || encoding != null) throw new WebApplicationException("Use uncompressed JSON", 415);
+        || !contentType
+            .toLowerCase(java.util.Locale.ROOT)
+            .matches("application/json(?:;\\s*charset=(?:utf-8|\"utf-8\"))?")
+        || encoding != null) throw new WebApplicationException("Use uncompressed UTF-8 JSON", 415);
     byte[] body = input.readNBytes(65537);
     if (body.length > 65536) throw new WebApplicationException("Body is too large", 413);
     if (!signature.matches(body, timestamp, supplied))
       throw new WebApplicationException("Invalid event signature or timestamp", 401);
     Event event;
     try {
-      event = json.readValue(body, Event.class);
+      String utf8 =
+          java.nio.charset.StandardCharsets.UTF_8
+              .newDecoder()
+              .decode(java.nio.ByteBuffer.wrap(body))
+              .toString();
+      event = json.readValue(utf8, Event.class);
+      if (event == null) throw new IllegalArgumentException("Event object is required");
     } catch (Exception invalid) {
       throw new WebApplicationException("Invalid event fields", 400);
     }

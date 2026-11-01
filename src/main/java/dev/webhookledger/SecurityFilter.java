@@ -6,7 +6,7 @@ import jakarta.ws.rs.ext.Provider;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 
 @Provider
-public class SecurityFilter implements ContainerRequestFilter, ContainerResponseFilter {
+public class SecurityFilter implements ContainerRequestFilter {
   @ConfigProperty(name = "demo.public-origin")
   String origin;
 
@@ -20,12 +20,5 @@ public class SecurityFilter implements ContainerRequestFilter, ContainerResponse
       if (type == null || !type.isCompatible(jakarta.ws.rs.core.MediaType.APPLICATION_JSON_TYPE))
         throw new WebApplicationException("Use JSON", 415);
     }
-  }
-
-  public void filter(ContainerRequestContext r, ContainerResponseContext s) {
-    s.getHeaders().putSingle("Cache-Control", "no-store");
-    s.getHeaders().putSingle("X-Content-Type-Options", "nosniff");
-    s.getHeaders().putSingle("X-Frame-Options", "DENY");
-    s.getHeaders().putSingle("Referrer-Policy", "same-origin");
   }
 }

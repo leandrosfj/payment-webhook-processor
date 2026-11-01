@@ -396,4 +396,68 @@ class PipelineTest {
         .then()
         .statusCode(403);
   }
+
+  @Test
+  void signedJsonIsStrictAndUtf8Only() throws Exception {
+    var f = fixture();
+    String valid = body(f, UUID.randomUUID(), 1, Rules.Status.ACTIVE);
+    for (String invalid :
+        new String[] {
+          "null",
+          valid.replace("\"revision\":1", "\"revision\":1.8"),
+          valid.replace("\"revision\":1", "\"revision\":\"1\""),
+          valid.replace("\"state\":\"ACTIVE\"", "\"state\":1"),
+          valid.replace("\"revision\":1", "\"revision\":2,\"revision\":1"),
+          valid + " {}"
+        }) send(invalid).then().statusCode(400);
+    byte[] utf16 = valid.getBytes(StandardCharsets.UTF_16);
+    String stamp = Long.toString(Instant.now().getEpochSecond());
+    given()
+        .contentType("application/json; charset=utf-16")
+        .header("X-Event-Timestamp", stamp)
+        .header("X-Event-Signature", new Signature(SECRET, Clock.systemUTC()).sign(utf16, stamp))
+        .body(utf16)
+        .post("/webhooks/demo-pay")
+        .then()
+        .statusCode(415);
+    given()
+        .contentType("application/json")
+        .header("X-Event-Timestamp", stamp)
+        .header("X-Event-Signature", new Signature(SECRET, Clock.systemUTC()).sign(utf16, stamp))
+        .body(utf16)
+        .post("/webhooks/demo-pay")
+        .then()
+        .statusCode(400);
+  }
+
+  @Test
+  void staticWorkspaceHasSecurityHeadersToo() {
+    given()
+        .auth()
+        .preemptive()
+        .basic("operator", "DemoEvents2026!")
+        .get("/")
+        .then()
+        .statusCode(200)
+        .header("X-Frame-Options", "DENY")
+        .header("X-Content-Type-Options", "nosniff")
+        .header("Cache-Control", "no-store");
+  }
+
+  @Test
+  void confirmedButUnrecordedDeliveryCanBeReplayed() throws Exception {
+    var f = fixture();
+    var id = UUID.randomUUID();
+    send(body(f, id, 1, Rules.Status.ACTIVE));
+    drain();
+    assertTrue(store.markSent(store.claim()));
+    assertEquals(0, count("delivery_audit", id));
+    store.retry(id, "operator");
+    assertEquals("PENDING", value("outbox", "status", "event_id", id));
+    assertEquals(1, count("retry_audit", id));
+    var event = json.readValue(value("webhook_events", "payload", "event_id", id), Event.class);
+    assertTrue(store.recordDelivery(event));
+    assertTrue(store.markSent(store.claim()));
+    assertThrows(jakarta.ws.rs.WebApplicationException.class, () -> store.retry(id, "operator"));
+  }
 }

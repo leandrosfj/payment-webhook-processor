@@ -20,8 +20,6 @@ services:
       RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-fictional-local-broker-password}
     volumes:
       - broker-data:/var/lib/rabbitmq
-      - ./docker/rabbitmq.conf:/etc/rabbitmq/rabbitmq.conf:ro
-      - ./docker/definitions.json:/etc/rabbitmq/definitions.json:ro
     healthcheck:
       test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
       interval: 3s
@@ -38,6 +36,7 @@ services:
       RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:-fictional-local-broker-password}
       SIGNING_SECRET: ${SIGNING_SECRET:-fictional-local-hmac-secret-at-least-32-characters}
       DEMO_PASSWORD: ${DEMO_PASSWORD:-DemoEvents2026!}
+      DEMO_ENABLED: ${DEMO_ENABLED:-true}
       PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:3002}
     depends_on:
       postgres:
@@ -45,7 +44,8 @@ services:
       rabbitmq:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "java", "-cp", "/app/app/*", "dev.webhookledger.HealthProbe"]
+      test:
+        ["CMD", "java", "-cp", "/app/app/*", "dev.webhookledger.HealthProbe"]
       start_period: 20s
       interval: 5s
       timeout: 5s

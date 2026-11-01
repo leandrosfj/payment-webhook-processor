@@ -25,7 +25,7 @@ public class OperatorStore {
    'outbox',(SELECT COALESCE(jsonb_agg(o),'[]') FROM (SELECT event_id,subscription_id,revision,state,status,attempts,route,last_error,next_attempt_at,sent_at,created_at FROM outbox ORDER BY created_at DESC,event_id LIMIT 100) o),
    'deliveries',(SELECT COALESCE(jsonb_agg(d),'[]') FROM (SELECT event_id,subscription_id,revision,state,outcome,processed_at FROM delivery_audit ORDER BY processed_at DESC,event_id LIMIT 100) d),
    'retries',(SELECT COALESCE(jsonb_agg(r),'[]') FROM (SELECT event_id,actor,requested_at FROM retry_audit ORDER BY requested_at DESC,id LIMIT 100) r),
-   'counts',jsonb_build_object('received',(SELECT count(*) FROM webhook_events),'pending',(SELECT count(*) FROM outbox WHERE status IN ('PENDING','SENDING')),'failed',(SELECT count(*) FROM outbox WHERE status='DEAD'),'delivered',(SELECT count(*) FROM delivery_audit)))::text snapshot
+   'counts',jsonb_build_object('received',(SELECT count(*) FROM webhook_events),'pending',(SELECT count(*) FROM outbox WHERE status IN ('PENDING','SENDING')),'unresolved',(SELECT count(*) FROM outbox o WHERE status='DEAD' OR (status='SENT' AND NOT EXISTS(SELECT 1 FROM delivery_audit d WHERE d.event_id=o.event_id))),'delivered',(SELECT count(*) FROM delivery_audit)))::text snapshot
   """;
     try (var c = data.getConnection()) {
       return json.readTree(Store.query(c, sql).getFirst().get("snapshot").toString());

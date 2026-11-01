@@ -3,7 +3,7 @@ WORKDIR /build
 COPY pom.xml mvnw ./
 COPY .mvn .mvn
 COPY src src
-RUN ./mvnw -B -DskipTests package
+RUN --mount=type=cache,target=/root/.m2 ./mvnw -B -DskipTests package
 FROM eclipse-temurin:21-jre-jammy
 WORKDIR /app
 COPY --from=build --chown=10001:10001 /build/target/quarkus-app/ ./
