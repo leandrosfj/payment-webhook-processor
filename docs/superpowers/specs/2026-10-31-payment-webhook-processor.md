@@ -1,6 +1,6 @@
 # Payment Webhook Processor — proposta para o terceiro projeto
 
-31/10/2026. Prioridade Java e mensageria escolhida pelo proprietário. Documento de desenho para revisão; código e repositório ainda não criados. As escolhas abaixo são propostas técnicas, não decisões já aprovadas pelo proprietário.
+31/10/2026. Prioridade Java e mensageria escolhida pelo proprietário. Implementação autorizada pelo proprietário após a correção do audit do Funnel. O recorte abaixo foi aceito como base; escolhas técnicas e diferenças de implementação estão no plano e no registro de execução.
 
 ## Resultado pretendido
 

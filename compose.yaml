@@ -1,0 +1,57 @@
+name: payment-webhook-processor
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ledger
+      POSTGRES_USER: ledger
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-fictional-local-db-password}
+    volumes:
+      - ledger-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ledger -d ledger"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  rabbitmq:
+    image: rabbitmq:4.1-management-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: ledger
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-fictional-local-broker-password}
+    volumes:
+      - broker-data:/var/lib/rabbitmq
+      - ./docker/rabbitmq.conf:/etc/rabbitmq/rabbitmq.conf:ro
+      - ./docker/definitions.json:/etc/rabbitmq/definitions.json:ro
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:${PORT:-3002}:3002"
+    environment:
+      DATABASE_URL: jdbc:postgresql://postgres:5432/ledger
+      DB_PASSWORD: ${DB_PASSWORD:-fictional-local-db-password}
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:-fictional-local-broker-password}
+      SIGNING_SECRET: ${SIGNING_SECRET:-fictional-local-hmac-secret-at-least-32-characters}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-DemoEvents2026!}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:3002}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "java", "-cp", "/app/app/*", "dev.webhookledger.HealthProbe"]
+      start_period: 20s
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+volumes:
+  ledger-data:
+  broker-data:
