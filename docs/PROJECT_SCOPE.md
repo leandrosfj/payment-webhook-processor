@@ -30,4 +30,4 @@ One app instance with serial inbox scheduling; no per-customer concurrent FIFO g
 
 ## Delivery rules
 
-Private GitHub backup only until the owner approves public release. Preserve full scope and matrix of current/future work. Use English docs/README with a Portuguese overview, API/model/decisions/operations/security/testing/review guides and real original desktop/mobile PNGs with reproducible catalog. No invented working states, load numbers, hosted CI results or legal/security certification. Stop local project processes/services after verification; preserve volumes. Private provenance/exposure notes stay outside the repository.
+Preserve full scope and matrix of current/future work. Use English docs/README with a Portuguese overview, API/model/decisions/operations/security/testing/review guides and real original desktop/mobile PNGs with reproducible catalog. No invented working states, load numbers, hosted CI results or legal/security certification. Stop local project processes/services after verification; preserve volumes. Private provenance/exposure notes stay outside the repository.

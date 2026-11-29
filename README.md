@@ -1,8 +1,10 @@
 # Webhook Ledger
 
+[![CI](https://github.com/leandrosfj/payment-webhook-processor/actions/workflows/ci.yml/badge.svg)](https://github.com/leandrosfj/payment-webhook-processor/actions/workflows/ci.yml)
+
 A Java event-processing portfolio project: receive a signed synthetic subscription snapshot, persist it before acknowledgement, update state with a transactional outbox, publish through real RabbitMQ, and commit an idempotent consumer effect before ACK.
 
-**Review status:** private backup; owner review is required before any public release. This is an independently authored demonstration with fictional data. It does not charge money or connect to a real payment provider.
+This is an independently authored demonstration with fictional data. It does not charge money or connect to a real payment provider.
 
 ![Desktop delivery receipt](docs/screenshots/v0.1.0-healthy-delivery-desktop.png)
 
@@ -68,6 +70,5 @@ The Java suite contains 20 tests, with real PostgreSQL/RabbitMQ Testcontainers f
 | [Decisions](docs/DECISIONS.md)                                   | Tradeoffs and omitted work                        |
 | [Testing](docs/TESTING.md) / [review](docs/REVIEW.md)            | Reproduction, regressions and practical limits    |
 | [Screenshot catalog](docs/screenshots/README.md)                 | Original reusable desktop/mobile evidence         |
-| [Handoff](HANDOFF.md)                                            | Current verified state and next actions           |
 
 Single application instance with serial scheduled inbox processing. Full per-customer concurrent FIFO, reconciliation, administration, a separate synthetic gateway, production identity and real provider adapters remain future work. Counts are persisted distinct events and delivery records, not payment volume or HTTP attempt totals. MIT covers this independent source; third-party notices are retained separately.

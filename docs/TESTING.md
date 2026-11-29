@@ -63,8 +63,8 @@ No load/capacity numbers, financial correctness certification, external gateway 
 
 ## Hosted CI and final record
 
-The first private GitHub CI run [41269671710](https://github.com/leandrosfj/payment-webhook-processor/actions/runs/41269671710) completed successfully against source snapshot `f508d39a76ec828fb37421499d150099eb7386b0` (2026-11-01 UTC; checked on client date2026-11-01).
+The first hosted GitHub CI run [41269671710](https://github.com/leandrosfj/payment-webhook-processor/actions/runs/41269671710) completed successfully against source snapshot `f508d39a76ec828fb37421499d150099eb7386b0` (2026-11-01 UTC; checked on client date2026-11-01).
 
 The fresh runner passed Java formatting plus all20 Java tests, clean Node installation/audit/format, rebuilt Compose, HTTP outage smoke and all4 desktop/mobile browser tests. Its always-run Compose shutdown also succeeded. Later documentation-only status commits do not change the validated application, tests or workflow.
 
-Private backup verification compared the complete Git history, every source/asset Git blob and14 original PNGs with GitHub; all matched. Final local shutdown was checked separately: no running project containers, host processes or listeners on3002; ledger/broker volumes retained. Link Tracker and Funnel were also confirmed private and stopped, with their own volume data preserved. Private detailed verification/provenance records remain outside this repository.
+Repository verification compared the complete Git history, every source/asset Git blob and14 original PNGs with GitHub; all matched. Final local shutdown was checked separately: no running project containers, host processes or listeners on3002; ledger/broker volumes retained. Link Tracker and Funnel were also confirmed private and stopped, with their own volume data preserved. Private detailed verification/provenance records remain outside this repository.

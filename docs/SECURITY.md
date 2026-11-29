@@ -1,6 +1,6 @@
 # Security, provenance and exposure boundaries
 
-This is a local independent demonstration, with fictional identities and no card/payment/provider account. The repository remains private pending owner review. Engineering checks do not constitute legal ownership advice or a security certification.
+This is a local independent demonstration, with fictional identities and no card/payment/provider account. Engineering checks do not constitute legal ownership advice or a security certification.
 
 ## Implemented controls
 

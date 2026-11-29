@@ -1,6 +1,6 @@
 # Delivery matrix and evolution
 
-Status: first slice delivered for owner review on2026-11-01. Local and hosted Java/API/outage/browser verification passed; original screenshots inspected, private backup verified and local services stopped with volumes retained. Implementation does not claim the complete larger billing target.
+Status: first slice delivered on 2026-11-01 and published under the MIT license. Local and hosted Java/API/outage/browser verification passed; original screenshots inspected. Implementation does not claim the complete larger billing target.
 
 | Capability     | First slice                                                                        | Later target                                                      |
 | -------------- | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
@@ -25,7 +25,7 @@ Status: first slice delivered for owner review on2026-11-01. Local and hosted Ja
 - [x] Actual broker/database-outage HTTP smoke passes with safe restoration.
 - [x] Browser desktop/mobile flow and inspected original image catalog.
 - [x] Complete final docs, independent review and confidential-reference/history scan.
-- [x] Private GitHub backup with verified source/asset hashes and hosted CI.
+- [x] GitHub repository with verified source/asset hashes and hosted CI.
 - [x] All local project services/processes stopped; volumes preserved.
 
 ## Future work
@@ -36,4 +36,3 @@ Status: first slice delivered for owner review on2026-11-01. Local and hosted Ja
 - [ ] Full customer/plan/subscription administration and synthetic financial examples.
 - [ ] Export/retention policy and more complete operations tooling.
 - [ ] Measured load, full accessibility/browser matrix and restore-from-backup exercise.
-- [ ] Owner review and explicit authorization before any public release/profile changes.

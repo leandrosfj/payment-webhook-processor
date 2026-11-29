@@ -2,7 +2,7 @@
 
 MVP de portfólio em Java e mensageria: recebe eventos assinados de uma assinatura fictícia, persiste uma inbox, aplica revisões em uma transação com a outbox, publica no RabbitMQ e registra o efeito do consumidor antes do ACK.
 
-O repositório deve permanecer **privado até a revisão e autorização do proprietário**. Não há cobrança, cartão, saldo, gateway real ou material de projeto comercial nesta demonstração.
+Não há cobrança, cartão, saldo, gateway real ou material de projeto comercial nesta demonstração.
 
 ## Revisão rápida
 
@@ -32,6 +32,4 @@ Os volumes são preservados. A porta só é exposta no próprio computador. Para
 
 O [escopo completo](docs/PROJECT_SCOPE.md) e o [roadmap](docs/ROADMAP.md) mantêm administração, ciclos, exemplos financeiros sintéticos, gateway FakePay separado, reconciliação e processamento por cliente com concorrência. A primeira entrega usa uma instância e um worker serial; não representa todo esse produto.
 
-A documentação em inglês cobre [API](docs/API.md), [arquitetura/modelo](docs/ARCHITECTURE.md), [decisões](docs/DECISIONS.md), [segurança](docs/SECURITY.md), [operação](docs/OPERATIONS.md), [testes](docs/TESTING.md) e [revisão](docs/REVIEW.md). O [catálogo de imagens](docs/screenshots/README.md) contém 14 PNGs reais, desktop e celular, reutilizáveis no portfólio. O [HANDOFF](HANDOFF.md) registra o estado para retomada.
-
-Antes de tornar público, revise código, textos, imagens e licença. A demonstração expõe padrões gerais de engenharia; regras comerciais, métricas, dados e diferenciais de projetos profissionais devem continuar fora deste repositório.
+A documentação em inglês cobre [API](docs/API.md), [arquitetura/modelo](docs/ARCHITECTURE.md), [decisões](docs/DECISIONS.md), [segurança](docs/SECURITY.md), [operação](docs/OPERATIONS.md), [testes](docs/TESTING.md) e [revisão](docs/REVIEW.md). O [catálogo de imagens](docs/screenshots/README.md) contém 14 PNGs reais, desktop e celular, reutilizáveis no portfólio.

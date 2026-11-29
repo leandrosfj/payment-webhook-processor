@@ -64,7 +64,7 @@ Manual replay does not remove DLQ entries. A canonical event can be republished 
 
 ## Backup and restore
 
-A private GitHub backup protects source, history and screenshots; it does not contain runtime database/broker volumes. For a consistent demo database dump, stop the app first, keep PostgreSQL running, and store the dump outside the repository:
+The Git repository holds source, history and screenshots; it does not contain runtime database/broker volumes. For a consistent demo database dump, stop the app first, keep PostgreSQL running, and store the dump outside the repository:
 
 ```sh
 docker compose stop app
